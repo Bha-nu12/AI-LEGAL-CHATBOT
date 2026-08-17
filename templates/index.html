@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Legal Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>AI Legal Chatbot</h1>
+      <form id="chat-form">
+        <textarea id="question" placeholder="Ask a legal question..." rows="4"></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <div id="response"></div>
+    </div>
+
+    <script>
+      const form = document.getElementById('chat-form');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const q = document.getElementById('question').value;
+        const fd = new FormData();
+        fd.append('question', q);
+        const resDiv = document.getElementById('response');
+        resDiv.innerText = 'Thinking...';
+        const resp = await fetch('/api/chat', { method: 'POST', body: fd });
+        const json = await resp.json();
+        if (json.error) {
+          resDiv.innerText = 'Error: ' + json.error;
+          return;
+        }
+        resDiv.innerHTML = '<h3>Answer</h3><p>' + json.answer.replace(/\n/g, '<br/>') + '</p>' +
+                           '<h4>Sources</h4><pre>' + JSON.stringify(json.sources, null, 2) + '</pre>';
+      });
+    </script>
+  </body>
+</html>

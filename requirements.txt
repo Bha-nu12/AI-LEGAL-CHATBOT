@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sentence-transformers
+faiss-cpu
+transformers
+torch
+python-multipart
+jinja2
+aiofiles
+openai
+requests
